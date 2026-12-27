@@ -1,0 +1,22 @@
+{
+  "name": "apollonian-gasket",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Missing curvatures in integral Apollonian circle packings, recounted in TypeScript: the local-global conjecture fails, and the 2023 tables are rechecked.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "census": "node tools/census.mts",
+    "verify": "node tools/verify.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  },
+  "license": "MIT"
+}

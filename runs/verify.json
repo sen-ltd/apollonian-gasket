@@ -1,0 +1,137 @@
+{
+ "checks": [
+  {
+   "claim": "Type (x, k, χ₂, χ₄) of all 42 packings in Tables A and B",
+   "src": "Haag–Kertzer–Rickards–Stange, Tables A/B",
+   "ok": true,
+   "res": "42/42 match (χ₂ from the Kronecker symbol; χ₄ read off the data)"
+  },
+  {
+   "claim": "Families of Theorem 2.4 = the per-class family headers of Rickards' data files",
+   "src": "Theorem 2.4 / github.com/JamesRickards-Canada",
+   "ok": true,
+   "res": "42/42 agree on every admissible v ≤ 10⁶"
+  },
+  {
+   "claim": "Every admissible member of every family is missing (all 42 packings)",
+   "src": "Theorem 2.4",
+   "ok": true,
+   "res": "96/96 families entirely missing up to N"
+  },
+  {
+   "claim": "No other family u·n² (u = 1, 2, 3, 6) or u·n⁴ (u = 1, 4, 9, 36) is missing",
+   "src": "Theorem 2.4 (the table is complete)",
+   "ok": true,
+   "res": "132/132 other candidate families have members that do appear"
+  },
+  {
+   "claim": "Sporadic sets = Rickards' data files, up to our N",
+   "src": "Apollonian-Missing-Curvatures (Rickards 2023)",
+   "ok": true,
+   "res": "42/42 identical, element by element"
+  },
+  {
+   "claim": "Table rows whose largest sporadic curvature is below our N: |S_A(N)| and max reproduced",
+   "src": "Tables A/B",
+   "ok": true,
+   "res": "24/24 rows reproduced exactly (the other 18 rows have their largest element beyond our N)"
+  },
+  {
+   "claim": "Data files agree with the printed tables (N, |S_A(N)|, max)",
+   "src": "Tables A/B vs data files",
+   "ok": true,
+   "res": "42/42"
+  },
+  {
+   "claim": "\"N / max\" column",
+   "src": "Tables A/B",
+   "ok": false,
+   "res": "41/42 agree when rounded to 2 decimals; -15,24,40,49: N/max = 15.76 vs printed 15.75 (rounds to 15.76; the printed value is truncated)"
+  },
+  {
+   "claim": "Five (packing, class) pairs miss nothing at all",
+   "src": "Remark 6.1",
+   "ok": true,
+   "res": "(-3,5,8,8) ≡ 5: 0 missing up to 100,000,000; (-3,4,12,13) ≡ 13: 0 missing up to 100,000,000; (-1,2,2,3) ≡ 11: 0 missing up to 100,000,000; (-1,2,2,3) ≡ 14: 0 missing up to 100,000,000; (-1,2,2,3) ≡ 23: 0 missing up to 100,000,000"
+  },
+  {
+   "claim": "(0,0,1,1) misses only 241 in class 1; (−1,2,2,3) only 13154 in class 2",
+   "src": "Remark 6.1",
+   "ok": true,
+   "res": "class 1: [241]; class 2: [13154] up to 10⁸"
+  },
+  {
+   "claim": "(−3, 5, 8, 8) has no square curvatures",
+   "src": "Theorem 1.6",
+   "ok": true,
+   "res": "all 1,666 admissible squares ≤ 100,000,000 are missing (the other squares are ruled out mod 24)"
+  },
+  {
+   "claim": "Number of \"exceptions\" per class in [4·10⁸, 5·10⁸) for (−11,21,24,28)",
+   "src": "Fuchs–Sanden 2011, histograms",
+   "ok": true,
+   "res": "6/6 match (538, 394, 536, 0, 394, 0)"
+  },
+  {
+   "claim": "… and all of them are n² or 3n²",
+   "src": "Haag et al. 2023 vs Fuchs–Sanden 2011",
+   "ok": true,
+   "res": "1,862 exceptions, 0 outside the two families"
+  },
+  {
+   "claim": "Mean multiplicity per class",
+   "src": "Fuchs–Sanden 2011",
+   "ok": true,
+   "res": "6/6 match to two decimals"
+  },
+  {
+   "claim": "Variance per class",
+   "src": "Fuchs–Sanden 2011",
+   "ok": false,
+   "res": "5/6 match; class 12: printed 24.35, data 40.05 (24.35 is the predicted mean µ(12, P_C))"
+  },
+  {
+   "claim": "(−11,21,24,28): every x ≡ 13, 21 (mod 24) in (10⁸, 5·10⁸) appears",
+   "src": "Fuchs–Sanden 2011, Lemma 3.3 (iv)",
+   "ok": true,
+   "res": "0 missing in that range (census to 500,000,000)"
+  },
+  {
+   "claim": "(−1,2,2,3): every admissible x in (10⁶, 5·10⁸) appears",
+   "src": "Fuchs–Sanden 2011, Observation 3.2 (iv)",
+   "ok": null,
+   "res": "0 missing in (10⁶, 10⁸]; the census stops at 10⁸, so (10⁸, 5·10⁸) is not covered"
+  },
+  {
+   "claim": "N_P(x) ~ c·x^δ with c = 0.402… for (−1,2,2,3)",
+   "src": "Fuchs–Sanden 2011, Observation 3.2 (i)",
+   "ok": true,
+   "res": "11,223,707,422 circles ≤ 10⁸ → c ≈ 0.4024 (δ = 1.305686…, A052483)"
+  },
+  {
+   "claim": "Root quadruples with outer curvature −1 … −15, with the fifth circle and the symmetry",
+   "src": "Wikipedia, \"Apollonian gasket\"",
+   "ok": true,
+   "res": "49 rows; all match"
+  },
+  {
+   "claim": "Number of root quadruples with outer curvature −n, n ≤ 600",
+   "src": "OEIS A045864",
+   "ok": true,
+   "res": "600/600"
+  },
+  {
+   "claim": "Curvatures of the nickel-dime-quarter packing by generation",
+   "src": "OEIS A189226",
+   "ok": true,
+   "res": "all 56 terms"
+  },
+  {
+   "claim": "Prime curvatures of (−11,21,24,28) up to 99,901",
+   "src": "OEIS A189227",
+   "ok": true,
+   "res": "1127 primes here vs 1127 in the b-file (plus −11)"
+  }
+ ],
+ "generated": "2026-12-27T00:25:51.015Z"
+}

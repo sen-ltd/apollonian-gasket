@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apollonian gasket: the curvatures that never appear</title>
+    <meta
+      name="description"
+      content="Integral Apollonian circle packings in plain TypeScript: every curvature up to 10^9 marked, the 2023 counterexample to the local-global conjecture reproduced, and the published tables and data files rechecked."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23338ced' stroke-width='2'/%3E%3Ccircle cx='16' cy='10' r='6' fill='none' stroke='%23ecebe7' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='22' r='6' fill='none' stroke='%23ecebe7' stroke-width='1.6'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Apollonian gasket <span>the curvatures that never appear</span></h1>
+        <p class="sub">
+          Start with four mutually tangent circles whose curvatures (1/radius) are integers, such as <b>(−11, 21, 24, 28)</b>
+          (the outer circle counts as negative). Keep filling every curved triangle with the circle that touches all three
+          sides. By Descartes' theorem the new curvature is <b>2(a + b + c) − d</b>, so every circle in the picture has an integer
+          curvature. Curvatures always fall into 6 or 8 residue classes mod 24. For twenty years the
+          <b>local-global conjecture</b> said that every large enough number in those classes appears somewhere.
+        </p>
+        <p class="sub">
+          In 2023 Haag, Kertzer, Rickards and Stange showed this is false: quadratic reciprocity rules out whole families such as
+          <b>n²</b> and <b>3n²</b> in the packing above. This page recomputes every circle up to 10⁸ or 10⁹ in TypeScript, splits the missing
+          curvatures into those families and a "sporadic" remainder, and checks the published tables and data files.
+        </p>
+        <p class="sub" id="lede"></p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>the packing <span class="dim">— hover a circle for its curvature</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="pick">root quadruple
+                <select id="quadSel"></select>
+              </label>
+              <input id="quadIn" class="short" value="-11,21,24,28" spellcheck="false" />
+              <button id="quadGo">draw</button>
+              <label class="pick">color
+                <select id="colorBy">
+                  <option value="res">residue mod 24</option>
+                  <option value="sq">n² and 3n² families</option>
+                </select>
+              </label>
+            </div>
+            <canvas id="gasket" width="1100" height="900" aria-label="Apollonian circle packing"></canvas>
+            <div class="tip" id="tip" hidden></div>
+            <div id="typeOut" class="small"></div>
+          </div>
+
+          <h3>missing curvatures <span class="dim">— computed here, in a Web Worker</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <label class="pick">up to
+                <select id="liveN">
+                  <option value="100000">10⁵</option>
+                  <option value="1000000" selected>10⁶</option>
+                  <option value="3000000">3·10⁶</option>
+                  <option value="10000000">10⁷ (a few seconds)</option>
+                </select>
+              </label>
+              <button id="go" class="primary">find missing curvatures</button>
+            </div>
+            <div id="runOut"></div>
+            <canvas id="diffs" width="1200" height="380" aria-label="successive differences of missing curvatures"></canvas>
+            <div class="legend" id="diffLegend"></div>
+            <p class="small dim" id="diffNote"></p>
+          </div>
+
+          <h3>Fuchs &amp; Sanden 2011, rechecked <span class="dim">— the coin packing (−11, 21, 24, 28) on [4·10⁸, 5·10⁸)</span></h3>
+          <div class="panel">
+            <p class="small" id="fsNote"></p>
+            <div class="scroll"><table id="fsTable"></table></div>
+          </div>
+
+          <h3>sporadic sets <span class="dim">— the 42 packings of Tables A and B; click a row to draw it</span></h3>
+          <div class="panel"><div class="scroll tall"><table id="census"></table></div></div>
+        </div>
+
+        <div class="side">
+          <h3>rechecked <span class="dim">— papers, data files, OEIS</span></h3>
+          <div class="panel"><div id="checks" class="scroll checks"></div></div>
+        </div>
+      </div>
+
+      <footer>
+        Source, census and data:
+        <a href="https://github.com/sen-ltd/apollonian-gasket">github.com/sen-ltd/apollonian-gasket</a> · MIT · SEN LLC
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

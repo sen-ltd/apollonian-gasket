@@ -75,3 +75,10 @@ npm run dev
 ## License
 
 MIT. © 2026 SEN LLC
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/apollonian-gasket/
+- 📝 記事: https://qiita.com/sen-ltd/items/4e687eb1a66fb7256364
+<!-- /sen-publish:links -->
